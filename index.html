@@ -1,181 +1,287 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MomentsByYou | Custom Frames</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="container nav-wrap">
-        <a class="brand" href="#">MomentsByYou</a>
-        <nav class="main-nav">
-          <a href="#products">Frames</a>
-          <a href="#how-it-works">How it works</a>
-          <a href="#reviews">Reviews</a>
-          <a href="#faq">FAQ</a>
-        </nav>
-        <button class="btn btn-outline">Login</button>
-      </div>
-    </header>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MomentsByYou | Premium Custom Photo Frames</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
 
-    <main>
-      <section class="hero">
-        <div class="container hero-grid">
-          <div>
-            <p class="tag">Premium custom photo frames</p>
-            <h1>Turn your memories into wall-worthy art.</h1>
-            <p class="hero-copy">
-              Personalized, handcrafted frames with museum-quality prints and
-              doorstep delivery. Build your frame in under 2 minutes.
-            </p>
-            <div class="cta-group">
-              <button class="btn btn-primary">Start Designing</button>
-              <button class="btn btn-light">Explore Collection</button>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html">
+      <div class="brand-icon">🖼</div>
+      MomentsByYou
+    </a>
+    <nav class="main-nav">
+      <a href="index.html" class="active">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="window.location.href='cart.html'" title="Cart">
+        🛒<span class="cart-badge hidden">0</span>
+      </button>
+      <button class="icon-btn" onclick="handleUserBtn()" title="Account">
+        👤 <span class="user-display" style="font-size:.75rem;font-weight:600;"></span>
+      </button>
+    </div>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" style="display:none;">
+    <div class="container">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#reviews">Reviews</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-tag">✨ Premium Custom Photo Frames</div>
+        <h1>Turn your memories into wall-worthy art.</h1>
+        <p class="hero-copy">Personalized, handcrafted frames with museum-quality finish and doorstep delivery. Pick your style, choose your size — we do the rest.</p>
+        <div class="cta-group">
+          <a href="shop.html" class="btn btn-primary btn-lg">Shop All Frames</a>
+          <a href="#how-it-works" class="btn btn-light btn-lg">How It Works</a>
+        </div>
+        <div class="trust-row">
+          <div class="trust-item"><div class="check">✓</div> Free shipping over ₹999</div>
+          <div class="trust-item"><div class="check">✓</div> 7-day easy returns</div>
+          <div class="trust-item"><div class="check">✓</div> Ships in 3–5 days</div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-frame-wrap">
+          <div class="frame-natural-wood">
+            <div class="product-frame-preview" style="aspect-ratio:4/5;">
+              <div class="product-frame-inner" style="display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#a09080;letter-spacing:.1em;">YOUR PHOTO</div>
             </div>
-            <ul class="benefits">
-              <li>✓ Free shipping over $49</li>
-              <li>✓ 7-day easy returns</li>
-              <li>✓ Ready in 3–5 business days</li>
-            </ul>
           </div>
-          <div class="hero-card">
-            <div class="mock-frame">
-              <span>YOUR PHOTO</span>
-            </div>
-            <div class="hero-card-copy">
+          <div class="frame-info">
+            <div>
               <h3>Classic Oak Frame</h3>
-              <p>Starts at $39</p>
+              <div style="font-size:.82rem;color:var(--muted);">Natural Wood</div>
+            </div>
+            <div class="price">from ₹1,999</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Best Sellers -->
+  <section class="section" id="products">
+    <div class="container">
+      <div class="section-head">
+        <h2>Best Sellers</h2>
+        <p>Our most-loved frame styles, chosen by thousands of happy customers.</p>
+      </div>
+      <div class="products-grid" id="featured-products"></div>
+      <div style="text-align:center;margin-top:2rem;">
+        <a href="shop.html" class="btn btn-outline btn-lg">View All Frames →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section muted" id="how-it-works">
+    <div class="container">
+      <div class="section-head centered">
+        <h2>How It Works</h2>
+        <p>From photo to framed masterpiece in three effortless steps.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3>Choose Your Frame</h3>
+          <p>Browse our premium collection of wood, metal, and luxury frames. Find the perfect style for your space.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3>Customize & Order</h3>
+          <p>Pick your size, add to cart, and complete your order securely in under 2 minutes.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3>Delivered to You</h3>
+          <p>We carefully pack and ship your frame to your doorstep within 3–5 business days.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="section" id="reviews">
+    <div class="container">
+      <div class="section-head centered">
+        <h2>What Our Customers Say</h2>
+        <p>Over 10,000 frames delivered. Here's what people love about MomentsByYou.</p>
+      </div>
+      <div class="review-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Absolutely stunning quality. The Natural Wood frame for my parents' anniversary looked like it came from a high-end gallery. Will order again!"</p>
+          <div class="review-author">
+            <div class="review-avatar">PS</div>
+            <div>
+              <div class="review-name">Priya S.</div>
+              <div class="review-date">Verified Buyer · 2 weeks ago</div>
             </div>
           </div>
         </div>
-      </section>
-
-      <section class="section" id="products">
-        <div class="container">
-          <div class="section-head">
-            <h2>Best Sellers at MomentsByYou</h2>
-            <p>Most-loved styles to elevate every room.</p>
-          </div>
-          <div class="products-grid">
-            <article class="product-card">
-              <div class="thumb thumb-1"></div>
-              <h3>Natural Wood</h3>
-              <p>Warm, minimal, timeless</p>
-              <strong>$39</strong>
-            </article>
-            <article class="product-card">
-              <div class="thumb thumb-2"></div>
-              <h3>Matte Black</h3>
-              <p>Bold gallery-inspired finish</p>
-              <strong>$45</strong>
-            </article>
-            <article class="product-card">
-              <div class="thumb thumb-3"></div>
-              <h3>White Premium</h3>
-              <p>Bright and modern aesthetic</p>
-              <strong>$42</strong>
-            </article>
-            <article class="product-card">
-              <div class="thumb thumb-4"></div>
-              <h3>Golden Edge</h3>
-              <p>Elegant statement style</p>
-              <strong>$55</strong>
-            </article>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"MomentsByYou made the perfect wedding gift. The Golden Edge frame arrived beautifully packaged. Ordering was super easy and delivery was fast!"</p>
+          <div class="review-author">
+            <div class="review-avatar">JR</div>
+            <div>
+              <div class="review-name">Jacob R.</div>
+              <div class="review-date">Verified Buyer · 1 month ago</div>
+            </div>
           </div>
         </div>
-      </section>
-
-      <section class="section muted" id="how-it-works">
-        <div class="container">
-          <div class="section-head">
-            <h2>How it works</h2>
-            <p>From photo to frame in three easy steps.</p>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"I ordered the Matte Black frame for my home office gallery wall. The quality is incredible — looks exactly like the high-end frames at twice the price."</p>
+          <div class="review-author">
+            <div class="review-avatar">EC</div>
+            <div>
+              <div class="review-name">Emily C.</div>
+              <div class="review-date">Verified Buyer · 3 weeks ago</div>
+            </div>
           </div>
-          <div class="steps-grid">
-            <article>
-              <span>1</span>
-              <h3>Upload Photo</h3>
-              <p>Select your favorite moment from your phone or desktop.</p>
-            </article>
-            <article>
-              <span>2</span>
-              <h3>Customize Frame</h3>
-              <p>Pick frame style, size, and mat options to match your space.</p>
-            </article>
-            <article>
-              <span>3</span>
-              <h3>Delivered to You</h3>
-              <p>We print, frame, and ship your order safely to your doorstep.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="reviews">
-        <div class="container">
-          <div class="section-head">
-            <h2>What customers say</h2>
-          </div>
-          <div class="review-grid">
-            <blockquote>
-              “Incredible quality and super easy ordering. My wall looks
-              amazing!”
-              <cite>— Priya S.</cite>
-            </blockquote>
-            <blockquote>
-              “MomentsByYou made the perfect anniversary gift. Highly
-              recommended.”
-              <cite>— Jacob R.</cite>
-            </blockquote>
-            <blockquote>
-              “Fast delivery, beautiful packaging, and frame quality is top
-              tier.”
-              <cite>— Emily C.</cite>
-            </blockquote>
-          </div>
-        </div>
-      </section>
-
-      <section class="section muted" id="faq">
-        <div class="container faq">
-          <div class="section-head">
-            <h2>Frequently Asked Questions</h2>
-          </div>
-          <details>
-            <summary>How long does delivery take?</summary>
-            <p>Most orders are delivered within 5–7 business days.</p>
-          </details>
-          <details>
-            <summary>Can I preview my design before ordering?</summary>
-            <p>Yes, every frame includes a live digital preview.</p>
-          </details>
-          <details>
-            <summary>Do you offer gift packaging?</summary>
-            <p>Yes, you can add gift packaging at checkout.</p>
-          </details>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-wrap">
-        <p>© <span id="year"></span> MomentsByYou. All rights reserved.</p>
-        <div>
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms</a>
-          <a href="#">Support</a>
         </div>
       </div>
-    </footer>
+    </div>
+  </section>
 
-    <script src="script.js"></script>
-  </body>
+  <!-- Newsletter -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="tag" style="background:rgba(255,255,255,.15);color:rgba(255,255,255,.9);margin-bottom:1rem;">Stay in the loop</div>
+      <h2>Get 15% Off Your First Order</h2>
+      <p>Join our newsletter for exclusive deals, new arrivals, and framing inspiration.</p>
+      <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+        <input type="email" placeholder="Enter your email address" required />
+        <button type="submit" class="btn btn-gold">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section muted" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How long does delivery take?</summary>
+          <p>Most orders are delivered within 3–5 business days. Expedited shipping options are available at checkout.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What sizes are available?</summary>
+          <p>All frames are available in five standard sizes: 4×6, 5×7, 8×10, 11×14, and 16×20 inches.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I return my frame if I'm not happy?</summary>
+          <p>Yes! We offer hassle-free returns within 7 days of delivery. Just contact our support team and we'll sort it out.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do you offer gift packaging?</summary>
+          <p>Absolutely. You can add premium gift packaging at checkout for any order. Our Rose Gold and Golden Edge frames also include a gift box by default.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are the frames made sustainably?</summary>
+          <p>Yes. Our wood frames use sustainably sourced timber, and our metal frames are made with recycled aluminum where possible. We're committed to eco-responsible manufacturing.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand" style="color:white;margin-bottom:.75rem;">
+          <div class="brand-icon">🖼</div> MomentsByYou
+        </div>
+        <p>Premium custom photo frames, crafted with love. Turn your memories into timeless wall art.</p>
+        <div class="footer-social">
+          <a class="social-btn" href="#" title="Instagram">📷</a>
+          <a class="social-btn" href="#" title="Facebook">📘</a>
+          <a class="social-btn" href="#" title="Pinterest">📌</a>
+          <a class="social-btn" href="#" title="TikTok">🎵</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="shop.html">All Frames</a></li>
+          <li><a href="shop.html?category=wood">Wood Frames</a></li>
+          <li><a href="shop.html?category=metal">Metal Frames</a></li>
+          <li><a href="shop.html?style=luxury">Luxury Collection</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Sustainability</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Returns & Exchanges</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> MomentsByYou. All rights reserved. | @momentsbyyou</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.getElementById('featured-products');
+    if (grid) {
+      const featured = PRODUCTS.filter(p => p.badge).slice(0, 4);
+      grid.innerHTML = featured.map(renderProductCard).join('');
+    }
+  });
+
+  function handleNewsletter(e) {
+    e.preventDefault();
+    showToast('🎉 You\'re in! Check your email for 15% off.', 'success');
+    e.target.reset();
+  }
+</script>
+</body>
 </html>

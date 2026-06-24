@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart | MomentsByYou</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html">
+      <div class="brand-icon">🖼</div>
+      MomentsByYou
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="index.html#how-it-works">How It Works</a>
+      <a href="index.html#reviews">Reviews</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="window.location.href='cart.html'" title="Cart">
+        🛒<span class="cart-badge hidden">0</span>
+      </button>
+      <button class="icon-btn" onclick="handleUserBtn()" title="Account">
+        👤 <span class="user-display" style="font-size:.75rem;font-weight:600;"></span>
+      </button>
+    </div>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" style="display:none;">
+    <div class="container">
+      <a href="index.html">Home</a><a href="shop.html">Shop</a>
+    </div>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a><span class="sep">/</span><span>Cart</span>
+    </div>
+    <h1>Your Cart</h1>
+  </div>
+</div>
+
+<main>
+  <div class="container cart-layout">
+    <!-- Items -->
+    <div class="cart-items-section">
+      <div id="cart-items-container"></div>
+    </div>
+
+    <!-- Summary -->
+    <div class="cart-summary-box">
+      <h3>Order Summary</h3>
+      <div id="cart-summary-lines"></div>
+      <div class="promo-group">
+        <input type="text" class="form-input" placeholder="Promo code" id="promo-input" />
+        <button class="btn btn-light btn-sm" onclick="applyPromo()" style="white-space:nowrap;">Apply</button>
+      </div>
+      <button class="btn btn-primary btn-full btn-lg" onclick="proceedToCheckout()" id="checkout-btn" style="margin-top:.75rem;">
+        Proceed to Checkout →
+      </button>
+      <a href="shop.html" class="btn btn-ghost btn-full btn-sm" style="margin-top:.5rem;">← Continue Shopping</a>
+      <div style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);text-align:center;">
+        🔒 Secure & encrypted checkout · Free shipping over ₹999
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand" style="color:white;margin-bottom:.75rem;"><div class="brand-icon">🖼</div> MomentsByYou</div>
+        <p>Premium custom photo frames, crafted with love.</p>
+      </div>
+      <div class="footer-col"><h4>Shop</h4><ul><li><a href="shop.html">All Frames</a></li></ul></div>
+      <div class="footer-col"><h4>Help</h4><ul><li><a href="index.html#faq">FAQ</a></li><li><a href="#">Returns</a></li></ul></div>
+      <div class="footer-col"><h4>Account</h4><ul><li><a href="login.html">Login</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> MomentsByYou. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  let promoApplied = false;
+
+  function renderCart() {
+    const cart = Cart.get();
+    const container = document.getElementById('cart-items-container');
+    const summaryEl = document.getElementById('cart-summary-lines');
+    const checkoutBtn = document.getElementById('checkout-btn');
+
+    if (cart.length === 0) {
+      container.innerHTML = `
+        <div class="cart-empty">
+          <div class="cart-empty-icon">🛒</div>
+          <h2 style="margin-bottom:.5rem;">Your cart is empty</h2>
+          <p style="color:var(--muted);margin-bottom:1.5rem;">Looks like you haven't added any frames yet.</p>
+          <a href="shop.html" class="btn btn-primary btn-lg">Browse Frames</a>
+        </div>`;
+      summaryEl.innerHTML = '';
+      if (checkoutBtn) checkoutBtn.disabled = true;
+      return;
+    }
+
+    if (checkoutBtn) checkoutBtn.disabled = false;
+
+    container.innerHTML = cart.map(item => `
+      <div class="cart-item" id="item-${item.key.replace(/[^a-z0-9]/gi,'-')}">
+        <div class="cart-item-thumb">
+          <div class="${item.cssClass}">
+            <div class="product-frame-preview" style="padding:6px;aspect-ratio:4/5;">
+              <div class="product-frame-inner"></div>
+            </div>
+          </div>
+        </div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-meta">Size: ${item.size} · ${formatPrice(item.price)} each</div>
+          <div class="cart-item-controls">
+            <div class="qty-control">
+              <button class="qty-btn" onclick="updateQty('${item.key}', ${item.qty - 1})">−</button>
+              <span class="qty-val">${item.qty}</span>
+              <button class="qty-btn" onclick="updateQty('${item.key}', ${item.qty + 1})">+</button>
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="removeItem('${item.key}')">Remove</button>
+          </div>
+        </div>
+        <div class="cart-item-price">${formatPrice(item.price * item.qty)}</div>
+      </div>`).join('');
+
+    const subtotal = Cart.subtotal();
+    const discount = promoApplied ? subtotal * 0.15 : 0;
+    const discountedSubtotal = subtotal - discount;
+    const shipping = discountedSubtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING;
+    const gst = discountedSubtotal * GST_RATE;
+    const total = discountedSubtotal + shipping + gst;
+
+    summaryEl.innerHTML = `
+      <div class="summary-line"><span>Subtotal (${Cart.count()} items)</span><span>${formatPrice(subtotal)}</span></div>
+      ${promoApplied ? `<div class="summary-line" style="color:var(--success);"><span>Promo (15% off)</span><span>−${formatPrice(discount)}</span></div>` : ''}
+      <div class="summary-line"><span>Shipping</span><span>${shipping === 0 ? '<span style="color:var(--success);">Free</span>' : formatPrice(shipping)}</span></div>
+      <div class="summary-line"><span>GST (18%)</span><span>${formatPrice(gst)}</span></div>
+      <div class="summary-line total"><span>Total</span><span>${formatPrice(total)}</span></div>`;
+  }
+
+  function updateQty(key, newQty) {
+    if (newQty < 1) return;
+    Cart.update(key, newQty);
+    renderCart();
+  }
+
+  function removeItem(key) {
+    Cart.remove(key);
+    renderCart();
+    showToast('Item removed from cart.', 'default');
+  }
+
+  function applyPromo() {
+    const code = document.getElementById('promo-input').value.trim().toUpperCase();
+    if (promoApplied) { showToast('Promo already applied.', 'error'); return; }
+    if (code === 'MOMENTS15') {
+      promoApplied = true;
+      showToast('Promo applied! 15% off your order.', 'success');
+      renderCart();
+    } else {
+      showToast('Invalid promo code. Try MOMENTS15!', 'error');
+    }
+  }
+
+  function proceedToCheckout() {
+    if (Cart.count() === 0) return;
+    window.location.href = 'checkout.html';
+  }
+
+  document.addEventListener('DOMContentLoaded', renderCart);
+</script>
+</body>
+</html>
