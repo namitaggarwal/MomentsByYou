@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop All Frames | MomentsByYou</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html">
+      <div class="brand-icon">🖼</div>
+      MomentsByYou
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="shop.html" class="active">Shop</a>
+      <a href="index.html#how-it-works">How It Works</a>
+      <a href="index.html#reviews">Reviews</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="window.location.href='cart.html'" title="Cart">
+        🛒<span class="cart-badge hidden">0</span>
+      </button>
+      <button class="icon-btn" onclick="handleUserBtn()" title="Account">
+        👤 <span class="user-display" style="font-size:.75rem;font-weight:600;"></span>
+      </button>
+    </div>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" style="display:none;">
+    <div class="container">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="index.html#how-it-works">How It Works</a>
+      <a href="index.html#reviews">Reviews</a>
+    </div>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a><span class="sep">/</span><span>Shop</span>
+    </div>
+    <h1>Shop All Frames</h1>
+    <p>8 premium styles. 5 sizes each. Endless ways to display your memories.</p>
+  </div>
+</div>
+
+<main>
+  <div class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="shop-layout">
+        <!-- Sidebar Filters -->
+        <aside class="shop-sidebar">
+          <div class="filter-group">
+            <h4>Category</h4>
+            <label class="filter-option"><input type="checkbox" value="wood" onchange="applyFilters()" class="cat-filter" /> Wood Frames</label>
+            <label class="filter-option"><input type="checkbox" value="metal" onchange="applyFilters()" class="cat-filter" /> Metal Frames</label>
+            <label class="filter-option"><input type="checkbox" value="classic" onchange="applyFilters()" class="cat-filter" /> Classic</label>
+          </div>
+          <div class="filter-group">
+            <h4>Style</h4>
+            <label class="filter-option"><input type="checkbox" value="modern" onchange="applyFilters()" class="style-filter" /> Modern</label>
+            <label class="filter-option"><input type="checkbox" value="rustic" onchange="applyFilters()" class="style-filter" /> Rustic</label>
+            <label class="filter-option"><input type="checkbox" value="luxury" onchange="applyFilters()" class="style-filter" /> Luxury</label>
+            <label class="filter-option"><input type="checkbox" value="natural" onchange="applyFilters()" class="style-filter" /> Natural</label>
+          </div>
+          <div class="filter-group">
+            <h4>Price Range</h4>
+            <label class="filter-option"><input type="checkbox" value="0-2499" onchange="applyFilters()" class="price-filter" /> Under ₹2,499</label>
+            <label class="filter-option"><input type="checkbox" value="2499-3499" onchange="applyFilters()" class="price-filter" /> ₹2,499 – ₹3,499</label>
+            <label class="filter-option"><input type="checkbox" value="3499-99999" onchange="applyFilters()" class="price-filter" /> ₹3,499+</label>
+          </div>
+          <div class="filter-group">
+            <button class="btn btn-ghost btn-full" onclick="clearFilters()" style="justify-content:flex-start;padding:.5rem 0;">✕ Clear filters</button>
+          </div>
+        </aside>
+
+        <!-- Products -->
+        <div>
+          <div class="shop-header-row">
+            <div id="results-count" style="font-size:.9rem;color:var(--muted);"></div>
+            <select class="sort-select" onchange="applyFilters()">
+              <option value="default">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+              <option value="reviews">Most Reviews</option>
+            </select>
+          </div>
+          <div class="shop-products-grid" id="shop-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand" style="color:white;margin-bottom:.75rem;"><div class="brand-icon">🖼</div> MomentsByYou</div>
+        <p>Premium custom photo frames, crafted with love.</p>
+      </div>
+      <div class="footer-col"><h4>Shop</h4><ul><li><a href="shop.html">All Frames</a></li><li><a href="cart.html">Your Cart</a></li></ul></div>
+      <div class="footer-col"><h4>Help</h4><ul><li><a href="index.html#faq">FAQ</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Account</h4><ul><li><a href="login.html">Login</a></li><li><a href="register.html">Register</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> MomentsByYou. All rights reserved.</p>
+      <div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Terms</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  let currentProducts = [...PRODUCTS];
+
+  function applyFilters() {
+    const catChecked = [...document.querySelectorAll('.cat-filter:checked')].map(i => i.value);
+    const styleChecked = [...document.querySelectorAll('.style-filter:checked')].map(i => i.value);
+    const priceChecked = [...document.querySelectorAll('.price-filter:checked')].map(i => i.value);
+    const sortVal = document.querySelector('.sort-select').value;
+
+    let filtered = PRODUCTS.filter(p => {
+      if (catChecked.length && !catChecked.includes(p.category)) return false;
+      if (styleChecked.length && !styleChecked.includes(p.style)) return false;
+      if (priceChecked.length) {
+        const inRange = priceChecked.some(r => {
+          const [lo, hi] = r.split('-').map(Number);
+          return p.price >= lo && p.price <= hi;
+        });
+        if (!inRange) return false;
+      }
+      return true;
+    });
+
+    if (sortVal === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+    else if (sortVal === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+    else if (sortVal === 'rating') filtered.sort((a, b) => b.rating - a.rating);
+    else if (sortVal === 'reviews') filtered.sort((a, b) => b.reviews - a.reviews);
+
+    currentProducts = filtered;
+    renderGrid();
+  }
+
+  function clearFilters() {
+    document.querySelectorAll('.cat-filter, .style-filter, .price-filter').forEach(i => i.checked = false);
+    document.querySelector('.sort-select').value = 'default';
+    currentProducts = [...PRODUCTS];
+    renderGrid();
+  }
+
+  function renderGrid() {
+    const grid = document.getElementById('shop-grid');
+    const count = document.getElementById('results-count');
+    count.textContent = `${currentProducts.length} frame${currentProducts.length !== 1 ? 's' : ''} found`;
+    if (currentProducts.length === 0) {
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--muted);">No frames match your filters. <button class="btn btn-ghost btn-sm" onclick="clearFilters()">Clear filters</button></div>';
+    } else {
+      grid.innerHTML = currentProducts.map(renderProductCard).join('');
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // Apply URL param filters
+    const urlCategory = getUrlParam('category');
+    const urlStyle = getUrlParam('style');
+    if (urlCategory) {
+      const cb = document.querySelector(`.cat-filter[value="${urlCategory}"]`);
+      if (cb) cb.checked = true;
+    }
+    if (urlStyle) {
+      const cb = document.querySelector(`.style-filter[value="${urlStyle}"]`);
+      if (cb) cb.checked = true;
+    }
+    applyFilters();
+  });
+</script>
+</body>
+</html>

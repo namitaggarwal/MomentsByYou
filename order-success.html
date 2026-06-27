@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Confirmed! | MomentsByYou</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html">
+      <div class="brand-icon">🖼</div>
+      MomentsByYou
+    </a>
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="window.location.href='cart.html'" title="Cart">
+        🛒<span class="cart-badge hidden">0</span>
+      </button>
+      <button class="icon-btn" onclick="handleUserBtn()" title="Account">
+        👤 <span class="user-display" style="font-size:.75rem;font-weight:600;"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="success-page">
+    <div class="success-card">
+      <div class="success-icon">🎉</div>
+      <h2>Order Confirmed!</h2>
+      <p>Thank you! Your order has been placed and is being prepared with care. You'll receive a confirmation email shortly.</p>
+
+      <div class="order-number-box" id="order-number-box">
+        Order #: <strong id="order-id">—</strong>
+      </div>
+
+      <div id="order-items-summary" style="margin-bottom:1.5rem;text-align:left;"></div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;padding:1rem;background:var(--bg-muted);border-radius:var(--radius-sm);margin-bottom:1.5rem;font-size:.82rem;color:var(--muted);">
+        <div style="text-align:center;">
+          <div style="font-size:1.4rem;margin-bottom:.25rem;">📦</div>
+          <div style="font-weight:600;color:var(--text);margin-bottom:.1rem;">Processing</div>
+          <div>Being prepared</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:1.4rem;margin-bottom:.25rem;">🚚</div>
+          <div style="font-weight:600;color:var(--text);margin-bottom:.1rem;">Shipping</div>
+          <div>3–5 business days</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:1.4rem;margin-bottom:.25rem;">🏡</div>
+          <div style="font-weight:600;color:var(--text);margin-bottom:.1rem;">Delivered</div>
+          <div>To your door</div>
+        </div>
+      </div>
+
+      <div class="success-actions">
+        <a href="shop.html" class="btn btn-primary">Continue Shopping</a>
+        <a href="index.html" class="btn btn-light">Back to Home</a>
+      </div>
+
+      <p style="margin-top:1.25rem;font-size:.8rem;color:var(--muted);">
+        Questions? Email us at <strong>support@momentsbyyou.com</strong>
+      </p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <p>© <span id="year"></span> MomentsByYou. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const order = JSON.parse(sessionStorage.getItem('mby_last_order') || 'null');
+
+    if (order) {
+      const idEl = document.getElementById('order-id');
+      if (idEl) idEl.textContent = order.id;
+
+      const summaryEl = document.getElementById('order-items-summary');
+      if (summaryEl && order.items && order.items.length) {
+        summaryEl.innerHTML = `
+          <div style="font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.75rem;">Items Ordered</div>
+          ${order.items.map(item => `
+            <div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.88rem;">
+              <span>${item.name} <span style="color:var(--muted);">(${item.size}) ×${item.qty}</span></span>
+              <span style="font-weight:600;color:var(--primary);">${formatPrice(item.price * item.qty)}</span>
+            </div>`).join('')}
+          <div style="display:flex;justify-content:space-between;padding:.75rem 0 0;font-weight:700;">
+            <span>Total Charged</span>
+            <span style="color:var(--primary);">${formatPrice(order.total)}</span>
+          </div>`;
+      }
+
+      if (order.shipping && order.shipping.email) {
+        showToast(`Confirmation sent to ${order.shipping.email}`, 'success');
+      }
+    }
+  });
+</script>
+</body>
+</html>

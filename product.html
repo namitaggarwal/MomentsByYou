@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frame Details | MomentsByYou</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html">
+      <div class="brand-icon">🖼</div>
+      MomentsByYou
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="shop.html" class="active">Shop</a>
+      <a href="index.html#how-it-works">How It Works</a>
+      <a href="index.html#reviews">Reviews</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="window.location.href='cart.html'" title="Cart">
+        🛒<span class="cart-badge hidden">0</span>
+      </button>
+      <button class="icon-btn" onclick="handleUserBtn()" title="Account">
+        👤 <span class="user-display" style="font-size:.75rem;font-weight:600;"></span>
+      </button>
+    </div>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" style="display:none;">
+    <div class="container">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div id="product-root" style="padding:4rem 0;text-align:center;color:var(--muted);">Loading…</div>
+  </div>
+
+  <!-- You May Also Like -->
+  <div class="section muted" id="related-section" style="display:none;">
+    <div class="container">
+      <div class="section-head">
+        <h2>You May Also Like</h2>
+      </div>
+      <div class="products-grid" id="related-grid"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand" style="color:white;margin-bottom:.75rem;"><div class="brand-icon">🖼</div> MomentsByYou</div>
+        <p>Premium custom photo frames, crafted with love.</p>
+      </div>
+      <div class="footer-col"><h4>Shop</h4><ul><li><a href="shop.html">All Frames</a></li><li><a href="cart.html">Cart</a></li></ul></div>
+      <div class="footer-col"><h4>Help</h4><ul><li><a href="index.html#faq">FAQ</a></li><li><a href="#">Returns</a></li></ul></div>
+      <div class="footer-col"><h4>Account</h4><ul><li><a href="login.html">Login</a></li><li><a href="register.html">Register</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> MomentsByYou. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  let selectedSize = '';
+  let qty = 1;
+  let currentProduct = null;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const id = parseInt(getUrlParam('id'));
+    const product = PRODUCTS.find(p => p.id === id);
+    if (!product) {
+      document.getElementById('product-root').innerHTML = '<div style="padding:4rem;"><h2>Product not found</h2><a href="shop.html" class="btn btn-primary" style="margin-top:1rem;">Back to Shop</a></div>';
+      return;
+    }
+    currentProduct = product;
+    selectedSize = product.sizes[1];
+    document.title = `${product.name} | MomentsByYou`;
+    renderProduct(product);
+    renderRelated(product);
+  });
+
+  function renderProduct(p) {
+    const badgeHTML = p.badge ? `<span class="badge ${getBadgeClass(p.badge)}">${p.badge}</span>` : '';
+    const thumbsHTML = p.sizes.slice(0, 4).map((_, i) => `
+      <div class="gallery-thumb ${i === 0 ? 'active' : ''}" onclick="selectThumb(this)" data-angle="${i}">
+        <div class="${p.cssClass}">
+          <div class="product-frame-preview"><div class="product-frame-inner"></div></div>
+        </div>
+      </div>`).join('');
+
+    const sizesHTML = p.sizes.map(s => `
+      <button class="size-btn ${s === selectedSize ? 'active' : ''}" onclick="selectSize(this, '${s}')">${s}</button>`
+    ).join('');
+
+    document.getElementById('product-root').innerHTML = `
+      <div class="breadcrumb" style="padding-top:1.5rem;">
+        <a href="index.html">Home</a><span class="sep">/</span>
+        <a href="shop.html">Shop</a><span class="sep">/</span>
+        <span>${p.name}</span>
+      </div>
+      <div class="product-detail-layout">
+        <div class="product-gallery">
+          <div class="gallery-main">
+            <div class="${p.cssClass}">
+              <div class="product-frame-preview" style="width:65%;aspect-ratio:4/5;">
+                <div class="product-frame-inner" style="display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:rgba(160,144,128,.7);letter-spacing:.1em;">YOUR PHOTO</div>
+              </div>
+            </div>
+          </div>
+          <div class="gallery-thumbs">${thumbsHTML}</div>
+        </div>
+
+        <div class="product-detail-info">
+          <div style="margin-bottom:.75rem;">${badgeHTML}</div>
+          <h1 class="product-detail-title">${p.name}</h1>
+          <div class="product-detail-rating">
+            <span class="stars">${renderStars(p.rating)}</span>
+            <strong>${p.rating}</strong> · ${p.reviews} reviews
+          </div>
+          <div class="product-detail-price" id="detail-price">${formatPrice(p.priceMap[selectedSize])}</div>
+          <p class="product-detail-desc">${p.description}</p>
+
+          <div class="option-group">
+            <div class="option-label">Size <span id="selected-size-label">(${selectedSize})</span></div>
+            <div class="size-options">${sizesHTML}</div>
+          </div>
+
+          <div class="option-group">
+            <div class="option-label">Quantity</div>
+            <div class="qty-control">
+              <button class="qty-btn" onclick="changeQty(-1)">−</button>
+              <span class="qty-val" id="qty-display">1</span>
+              <button class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+          </div>
+
+          <div class="product-action-btns">
+            <button class="btn btn-primary btn-lg" onclick="addToCart()" style="flex:1;">🛒 Add to Cart</button>
+            <button class="btn btn-gold btn-lg" onclick="buyNow()" style="flex:1;">⚡ Buy Now</button>
+          </div>
+
+          <div class="product-features">
+            <h4>What's Included</h4>
+            <ul class="features-list">
+              ${p.features.map(f => `<li>${f}</li>`).join('')}
+              <li>Secure packaging</li>
+              <li>Free shipping on orders over $49</li>
+            </ul>
+          </div>
+
+          <div style="display:flex;gap:1rem;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border);flex-wrap:wrap;">
+            <div style="font-size:.83rem;color:var(--muted);display:flex;align-items:center;gap:.35rem;">🚚 Ships in 3–5 days</div>
+            <div style="font-size:.83rem;color:var(--muted);display:flex;align-items:center;gap:.35rem;">↩ 7-day returns</div>
+            <div style="font-size:.83rem;color:var(--muted);display:flex;align-items:center;gap:.35rem;">🔒 Secure checkout</div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function selectSize(btn, size) {
+    selectedSize = size;
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const label = document.getElementById('selected-size-label');
+    const price = document.getElementById('detail-price');
+    if (label) label.textContent = `(${size})`;
+    if (price && currentProduct) price.textContent = formatPrice(currentProduct.priceMap[size]);
+  }
+
+  function selectThumb(el) {
+    document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  function changeQty(delta) {
+    qty = Math.max(1, qty + delta);
+    const el = document.getElementById('qty-display');
+    if (el) el.textContent = qty;
+  }
+
+  function addToCart() {
+    if (!currentProduct) return;
+    Cart.add(currentProduct.id, selectedSize, qty);
+  }
+
+  function buyNow() {
+    if (!currentProduct) return;
+    Cart.add(currentProduct.id, selectedSize, qty);
+    window.location.href = 'checkout.html';
+  }
+
+  function renderRelated(current) {
+    const related = PRODUCTS.filter(p => p.id !== current.id && p.category === current.category).slice(0, 4);
+    if (related.length === 0) return;
+    const section = document.getElementById('related-section');
+    const grid = document.getElementById('related-grid');
+    if (section && grid) {
+      section.style.display = 'block';
+      grid.innerHTML = related.map(renderProductCard).join('');
+    }
+  }
+</script>
+</body>
+</html>
